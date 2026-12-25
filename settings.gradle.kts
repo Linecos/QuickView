@@ -15,8 +15,8 @@ plugins {
 
 stonecutter {
     create(rootProject) {
-        versions("1.21.1", "1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3").buildscript("build.gradle.kts")
-        vcsVersion = "26.2"
+        versions("1.21.1", "1.21.5", "1.21.8", "1.21.10", "1.21.11", "26.1", "26.2", "26.3", "26.4").buildscript("build.gradle.kts")
+        vcsVersion = "26.4"
     }
 }
 

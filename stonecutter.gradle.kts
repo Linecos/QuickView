@@ -2,11 +2,11 @@ import org.gradle.api.file.DuplicatesStrategy
 
 plugins {
     id("dev.kikugie.stonecutter")
-    id("net.fabricmc.fabric-loom") version "1.17.20" apply false
-    id("net.fabricmc.fabric-loom-remap") version "1.17.20" apply false
+    id("net.fabricmc.fabric-loom") version "1.20.2" apply false
+    id("net.fabricmc.fabric-loom-remap") version "1.20.2" apply false
 }
 
-stonecutter active "26.2"
+stonecutter active "26.4"
 
 tasks.register("buildAndGather") {
     group = "build"
