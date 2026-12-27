@@ -12,6 +12,6 @@
     "EntityMixin",
     "HeldItemRendererMixin",
     "IWListPanel",
-    "IWWidget"
+    "IWWidget"${level_renderer_mixin}
   ]
 }

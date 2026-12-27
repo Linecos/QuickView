@@ -92,4 +92,26 @@ public abstract class CameraMixin {
         this.setRotation(yaw, pitch);
         this.detached = true;
     }
+
+    //? if >=26.3 {
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void quickview$forceSmartCull(net.minecraft.client.renderer.state.level.CameraRenderState state, net.minecraft.client.DeltaTracker deltaTracker, CallbackInfo ci) {
+        quickview$disableSmartCullInWall(state);
+    }
+    //?} else if >=26.2 {
+    @Inject(method = "extractRenderState", at = @At("TAIL"))
+    private void quickview$forceSmartCull(net.minecraft.client.renderer.state.level.CameraRenderState state, float partialTick, CallbackInfo ci) {
+        quickview$disableSmartCullInWall(state);
+    }
+    //?}
+
+    //? if >=26.2 {
+    private void quickview$disableSmartCullInWall(net.minecraft.client.renderer.state.level.CameraRenderState state) {
+        if (!QuickViewManager.getInstance().isNativeViewActive()) return;
+        Minecraft client = Minecraft.getInstance();
+        if (client.level != null && client.level.getBlockState(state.blockPos).isSolidRender()) {
+            state.smartCull = false;
+        }
+    }
+    //?}
 }
