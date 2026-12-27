@@ -7,7 +7,7 @@
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20~%2026.4-62B47A?style=flat-square)
 ![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B?style=flat-square)
 ![Side](https://img.shields.io/badge/Side-Client--only-4C8DFF?style=flat-square)
-![Version](https://img.shields.io/badge/Version-1.0.5-8957E5?style=flat-square)
+![Version](https://img.shields.io/badge/Version-1.0.6-8957E5?style=flat-square)
 ![License](https://img.shields.io/badge/License-MIT-blue?style=flat-square)
 
 ---
@@ -223,6 +223,18 @@ src/main/java/dev/quickview/
   没有这个文件时才回退到自动生成的 commit 列表
 
 ## 更新日志
+
+### v1.0.6
+
+**新增**
+
+- **支持 Minecraft 26.4 / 26.4.1**：新增 26.4 构建节点（以 26.4.1 构建，同时覆盖 26.4 与 26.4.1），现共 9 个节点
+- 适配 26.4.1 移除 `MouseHandler.xpos()/ypos()`（下拉列表坐标改用 `getScaledXPos/YPos`）
+- 构建升级 Fabric Loom 1.20.2 / Gradle 9.9.0
+
+**修复**
+
+- **自带自由视角进入方块后画面空白**：相机位于固体方块内时自动关闭 `smartCull`，不再把所有区块剔除（全版本生效）
 
 ### v1.0.5
 
