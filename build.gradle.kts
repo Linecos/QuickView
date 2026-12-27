@@ -95,13 +95,16 @@ val resourceProps = mapOf(
     "compatibility_level" to compatibilityLevel
 )
 
+val levelRendererMixinEntry =
+    if (ParsedVersion(minecraftVersion) < ParsedVersion("26.2")) ",\n    \"LevelRendererMixin\"" else ""
+
 tasks.processResources {
     inputs.properties(resourceProps)
     filesMatching("fabric.mod.json") {
         expand(resourceProps)
     }
     filesMatching("*.mixins.json") {
-        expand("compatibility_level" to compatibilityLevel)
+        expand("compatibility_level" to compatibilityLevel, "level_renderer_mixin" to levelRendererMixinEntry)
     }
 }
 

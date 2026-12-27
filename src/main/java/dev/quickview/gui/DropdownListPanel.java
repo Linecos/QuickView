@@ -22,11 +22,19 @@ final class DropdownListPanel extends WGridPanel {
     public void paint(GuiGraphics context, int x, int y, int mouseX, int mouseY) {
         Minecraft client = Minecraft.getInstance();
         Window window = client.getWindow();
+        //? if >=1.21.5 {
+        // 26.4 起 MouseHandler.xpos()/ypos() 被移除，改用 getScaledXPos/YPos（已是 GUI 缩放后的坐标）
+        double guiX = client.mouseHandler.getScaledXPos(window);
+        double guiY = client.mouseHandler.getScaledYPos(window);
+        //?} else {
+        // Mouse.getX/getY 是窗口像素坐标，除以 GUI 缩放比得到 GUI 坐标
         double scale = window.getGuiScale();
-        // Mouse.getX/getY 是窗口像素坐标，除以 GUI 缩放比得到 GUI 坐标；
+        double guiX = client.mouseHandler.xpos() / scale;
+        double guiY = client.mouseHandler.ypos() / scale;
+        //?}
         // 再减本面板绝对位置换算成本地坐标系（WPanel 派发约定）
-        int realX = (int) (client.mouseHandler.xpos() / scale) - x;
-        int realY = (int) (client.mouseHandler.ypos() / scale) - y;
+        int realX = (int) guiX - x;
+        int realY = (int) guiY - y;
         super.paint(context, x, y, realX, realY);
     }
 }

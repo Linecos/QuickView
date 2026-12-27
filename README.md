@@ -4,7 +4,7 @@
 
 > 视角书签 Mod —— 把相机机位存成书签，一键切过去，一键切回来。
 
-![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20~%2026.3-62B47A?style=flat-square)
+![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20~%2026.4-62B47A?style=flat-square)
 ![Loader](https://img.shields.io/badge/Loader-Fabric-DBB69B?style=flat-square)
 ![Side](https://img.shields.io/badge/Side-Client--only-4C8DFF?style=flat-square)
 ![Version](https://img.shields.io/badge/Version-1.0.5-8957E5?style=flat-square)
@@ -46,7 +46,7 @@ QuickView 把「相机机位」变成可保存的书签：记录坐标 + 朝向 
 
 | 项目 | 版本 |
 |---|---|
-| Minecraft | 1.21.1 / 1.21.5 / 1.21.8 / 1.21.10 / 1.21.11 / 26.1 / 26.2 / 26.3 |
+| Minecraft | 1.21.1 / 1.21.5 / 1.21.8 / 1.21.10 / 1.21.11 / 26.1 / 26.2 / 26.3 / 26.4 |
 | Fabric Loader | 1.21.x：≥ 0.18.3；26.x：≥ 0.20.1 |
 | Fabric API | 必需（版本随 Minecraft 版本变化） |
 | [LibGui](https://github.com/CottonMC/LibGui) | 必需（版本随 Minecraft 版本变化） |
@@ -64,6 +64,7 @@ QuickView 把「相机机位」变成可保存的书签：记录坐标 + 朝向 
 | 26.1 | 0.154.0+26.1.2 | 16.0.1+26.1 | 25 |
 | 26.2 | 0.161.0+26.2 | 17.0.0+26.2 | 25 |
 | 26.3 | 0.161.0+26.3 | 18.0.1+26.3-rc-2 | 25 |
+| 26.4 | 0.170.1+26.4.1 | 19.0.0+26.4.1 | 25 |
 
 ## 安装
 
@@ -167,7 +168,7 @@ QuickView 把「相机机位」变成可保存的书签：记录坐标 + 朝向 
 项目使用 [Stonecutter](https://stonecutter.kikugie.dev/) 管理多版本源码。需要 **JDK 25**（Stonecutter 插件本身运行在 Gradle 的 JVM 上；1.21.x 的编译目标仍是 Java 21）。
 
 ```powershell
-# 构建全部 8 个版本，并把 jar 收集到 build/libs/
+# 构建全部 9 个版本，并把 jar 收集到 build/libs/
 .\gradlew buildAndGather
 
 # 只构建某个版本
@@ -175,7 +176,7 @@ QuickView 把「相机机位」变成可保存的书签：记录坐标 + 朝向 
 .\gradlew :26.3:build
 ```
 
-Stonecutter 节点：`1.21.1`、`1.21.5`、`1.21.8`、`1.21.10`、`1.21.11`、`26.1`、`26.2`、`26.3`。
+Stonecutter 节点：`1.21.1`、`1.21.5`、`1.21.8`、`1.21.10`、`1.21.11`、`26.1`、`26.2`、`26.3`、`26.4`（26.4 节点用 26.4.1 构建，jar 同时覆盖 26.4 与 26.4.1）。
 每个节点的依赖与兼容范围写在 `versions/<节点>/gradle.properties`；源码中的版本差异用 `//? if ...` 指令处理。
 
 产物在 `build/libs/`，文件名带 Minecraft 版本：`quickview-<mod版本>-mc<minecraft版本>.jar`。
